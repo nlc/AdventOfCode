@@ -34,7 +34,7 @@ YEARS.reverse.each do |year|
 
         day_title += '*' * puzzle_stars
       else
-        raise 'Badly-formatted puzzle.txt!'
+        raise "Badly-formatted puzzle.txt! (#{puzzle_path})"
       end
     else
       day_title = "Day #{File.basename(year_day).gsub(/Day0?/, '')}"

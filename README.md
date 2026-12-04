@@ -5,6 +5,10 @@
 <br/>
 <a href=./2026/Day02>Day 2: Fulminating Farmland**</a>
 <br/>
+<a href=./2026/Day03>Day 3: Foggy Forest*</a>
+<br/>
+<a href=./2026/Day04>Day 4: Perilous Pier**</a>
+<br/>
 </details>
 <details>
 <summary><h3><a href=./2025>2025</a></h3></summary>

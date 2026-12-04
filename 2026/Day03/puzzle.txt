@@ -1,3 +1,4 @@
+--- Day 3: Foggy Forest ---
 The train comes to a stop in a large, misty forest. The Elves are here for
 petrichor, and they need the highest quality petrichor possible. The best
 petrichor comes from natural forests, but the Elves are having trouble
@@ -22,32 +23,38 @@ For example, each of these small maps contains one square:
 .....
 .....
 #...#
+
 .#..#
 .....
 .....
 .#..#
 .....
+
 .....
 .....
 .##..
 .##..
 .....
+
 #.###
 .##.#
 ##.##
 .#.#.
 .##.#
+
 These maps each contain two squares:
 
 #..#
 .##.
 .##.
 #..#
+
 #...#
 .....
 ..#.#
 .....
 #.#.#
+
 #...#..
 .......
 ..#...#
@@ -55,11 +62,13 @@ These maps each contain two squares:
 #...#..
 .......
 ..#...#
+
 .##..
 .##.#
 .....
 #.##.
 ..##.
+
 This map contains 5 squares (four small and one large):
 
 #.#.#
@@ -67,6 +76,7 @@ This map contains 5 squares (four small and one large):
 #.#.#
 .....
 #.#.#
+
 This map contains 30 squares:
 
 #####
@@ -74,6 +84,7 @@ This map contains 30 squares:
 #####
 #####
 #####
+
 Analyze your map of all the trees in the area. How many squares does the map
 contain?
 
@@ -94,16 +105,19 @@ squares at any rotation. For example, these maps each contain one square:
 .....
 .....
 #...#
+
 .#...
 ....#
 .....
 #....
 ...#.
+
 ..#..
 .....
 #...#
 .....
 ..#..
+
 ....#..
 .......
 #......
@@ -111,6 +125,7 @@ squares at any rotation. For example, these maps each contain one square:
 ......#
 .......
 ..#....
+
 These maps each contain 6 squares (four small squares, a medium square, and a
 large square):
 
@@ -121,6 +136,7 @@ large square):
 .......
 .......
 #..#..#
+
 ..#....
 ....#..
 .#....#
@@ -128,6 +144,7 @@ large square):
 #....#.
 ..#....
 ....#..
+
 This map contains 5 squares:
 
 #.###
@@ -135,6 +152,7 @@ This map contains 5 squares:
 ##.##
 .#.#.
 .##.#
+
 This map contains 196 squares:
 
 #######
@@ -144,5 +162,6 @@ This map contains 196 squares:
 #######
 #######
 #######
+
 Analyze your map again. Allowing for rotated squares, how many squares does the
 map contain?
