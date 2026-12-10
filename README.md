@@ -5,9 +5,19 @@
 <br/>
 <a href=./2026/Day02>Day 2: Fulminating Farmland**</a>
 <br/>
-<a href=./2026/Day03>Day 3: Foggy Forest*</a>
+<a href=./2026/Day03>Day 3: Foggy Forest**</a>
 <br/>
 <a href=./2026/Day04>Day 4: Perilous Pier**</a>
+<br/>
+<a href=./2026/Day05>Day 5: Rhythmic Factory**</a>
+<br/>
+<a href=./2026/Day06>Day 6: Obscured Airfield*</a>
+<br/>
+<a href=./2026/Day07>Day 7: Lava Flows*</a>
+<br/>
+<a href=./2026/Day08>Day 8: Word Pass*</a>
+<br/>
+<a href=./2026/Day09>Day 9: Peaceful Parlor</a>
 <br/>
 </details>
 <details>
