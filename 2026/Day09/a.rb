@@ -21,7 +21,7 @@ STATE2CONNECTION.each do |state, connections|
 end
 CONNECTIONPAIR2TRACE = STATE2CONNECTION.invert
 CONNECTIONPAIR2TRACE.delete_if { |k, v| k.length != 2 }
-p CONNECTIONPAIR2TRACE
+# p CONNECTIONPAIR2TRACE
 
 CONNECTIONSET2POSSSTATES = {}
 (CONNECTIONS.length + 1).times do |subsetsize|
@@ -54,29 +54,54 @@ OPPOSITECONNECTION = {
 si = File.readlines('sample_input.txt', chomp: true).map(&:chars)
 so = File.readlines('sample_output.txt', chomp: true).map(&:chars)
 
+i = File.readlines('input.txt', chomp: true).map(&:chars)
+
 poss =
-  si.map do |row|
+  i.map do |row|
     row.map do |ch|
       STATE2CONNECTION[ch]
     end
   end
 
-def pp_arr(arr)
-  arr.each do |row|
-    row.each do |conns|
+def posscons_to_states(arr)
+  arr.map do |row|
+    row.map do |conns|
       possible_states = CONNECTIONSET2POSSSTATES[conns.sort]
 
       case possible_states.length
       when 0
-        print '#'
+        '#'
       when 1
-        print possible_states.first
+        possible_states.first
       else
-        print '.'
+        '.'
       end
     end
-    puts
   end
+end
+
+BASETIMES = {
+  '.' => 0,
+  '#' => 0,
+  '|' => 2,
+  '-' => 3,
+  'F' => 5,
+  '7' => 7,
+  'L' => 11,
+  'J' => 13
+}
+
+def calc_print_time(state_arr)
+  state_arr.map.with_index do |row, y|
+    row.map.with_index do |state, x|
+      position_factor = 1 + y + 1000 * x
+      BASETIMES[state] * position_factor
+    end.sum
+  end.sum
+end
+
+def pp_arr(arr)
+  puts posscons_to_states(arr).map(&:join).join("\n")
 end
 
 def plus(a, b)
@@ -107,22 +132,22 @@ def determine_once(poss)
           nbr_posses = get(poss, nbr_coord(my_coord, my_poss_conn))
 
           still_possible << nbr_posses.include?(OPPOSITECONNECTION[my_poss_conn])
-          forced_connect << (nbr_posses.length == 2) && nbr_posses.include?(OPPOSITECONNECTION[my_poss_conn])
+          forced_connect << ((nbr_posses.length == 2) && nbr_posses.include?(OPPOSITECONNECTION[my_poss_conn]))
         end
 
         # if still_possible.all? && forced_connect.select { |x| x }.count != 2
         #   puts "all still possible at #{my_coord.inspect}; I am #{my_poss_conns}"
         # end
-        print "at #{my_coord.inspect}; I am "
+        # print "at #{my_coord.inspect}; I am "
 
         if forced_connect.select { |x| x }.count == 2
-          print "(via force [#{forced_connect}]) "
+          # print "(via force [#{forced_connect}]) "
           x = my_poss_conns.zip(forced_connect).filter_map { |c, p| c if p }
-          p x
+          # p x
         else
-          print "(via elim) "
+          # print "(via elim) "
           x = my_poss_conns.zip(still_possible).filter_map { |c, p| c if p }
-          p x
+          # p x
         end
       else
         my_poss_conns
@@ -132,11 +157,21 @@ def determine_once(poss)
 end
 
 # puts si.map(&:join)
-pp_arr(poss)
-10.times do |t|
-  puts "---"
+last_print_time = -1
+cont = true
+# pp_arr(poss)
+while cont
+# 100.times do
+  # puts "========="
+
   poss = determine_once(poss)
-  pp_arr(poss)
-  # byebug
+  # pp_arr(poss)
+
+  curr_print_time = calc_print_time(posscons_to_states(poss))
+  cont = false if curr_print_time == last_print_time
+  last_print_time = curr_print_time
 end
-puts "bye"
+
+# puts "---"
+# puts so.map{|l|l.join}.join("\n")
+puts last_print_time

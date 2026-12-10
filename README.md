@@ -17,7 +17,9 @@
 <br/>
 <a href=./2026/Day08>Day 8: Word Pass*</a>
 <br/>
-<a href=./2026/Day09>Day 9: Peaceful Parlor</a>
+<a href=./2026/Day09>Day 9: Peaceful Parlor*</a>
+<br/>
+<a href=./2026/Day10>Day 10</a>
 <br/>
 </details>
 <details>
